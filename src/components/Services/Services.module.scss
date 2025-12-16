@@ -1,0 +1,161 @@
+.servicesSection {
+  min-height: 100vh;
+  padding: 120px 40px;
+  background: linear-gradient(to bottom, rgba(159, 172, 178, 0) 0%, rgba(26, 29, 45, 0.03) 50%, rgba(159, 172, 178, 0) 100%);
+  position: relative;
+}
+
+.sectionTitle {
+  font-size: 64px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.05em;
+  margin-bottom: 80px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+  animation-play-state: paused;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.serviceCard {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 60px 50px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-play-state: paused;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  &:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 60px rgba(26, 29, 45, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .serviceLink {
+      transform: translateX(5px);
+
+      &::after {
+        transform: translateX(5px);
+      }
+    }
+  }
+
+  &:nth-child(1) { animation-delay: 0.2s; }
+  &:nth-child(2) { animation-delay: 0.4s; }
+  &:nth-child(3) { animation-delay: 0.6s; }
+  &:nth-child(4) { animation-delay: 0.8s; }
+}
+
+.serviceNumber {
+  font-size: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 300;
+  opacity: 0.5;
+  margin-bottom: 20px;
+  letter-spacing: -0.05em;
+}
+
+.serviceTitle {
+  font-size: 32px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 20px;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+
+.serviceDescription {
+  font-size: 15px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 300;
+  line-height: 1.8;
+  opacity: 0.7;
+  margin-bottom: 35px;
+  letter-spacing: -0.05em;
+  flex-grow: 1;
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 300;
+  font-size: 14px;
+  padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  letter-spacing: -0.05em;
+
+  &::after {
+    content: '→';
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.visible {
+  .sectionTitle,
+  .serviceCard {
+    animation-play-state: running;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionTitle {
+    font-size: 48px;
+  }
+}

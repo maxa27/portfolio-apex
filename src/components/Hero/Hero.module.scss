@@ -1,0 +1,162 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 80px 40px;
+}
+
+.orbBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroContent {
+  text-align: center;
+  // max-width: 900px;
+  position: relative;
+  z-index: 2;
+}
+
+.mainTitle {
+  font-size: 96px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.1;
+  margin-bottom: 40px;
+  letter-spacing: -0.05em;
+  opacity: 0;
+  animation: fadeInUp 1.2s ease-out 0.8s forwards;
+}
+
+.subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  letter-spacing: -0.05em;
+  opacity: 0;
+  animation: fadeInUp 1.2s ease-out 1.4s forwards;
+}
+
+/* Divider lines only on hero */
+.verticalLine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 0;
+}
+
+.horizontalLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 0;
+}
+
+/* Side Text */
+.sideText {
+  position: absolute;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 1.6;
+  opacity: 0;
+  animation: glitchFadeIn 1s ease-out forwards;
+  z-index: 2;
+}
+
+.sideTextLeftTop {
+  top: 150px;
+  left: 24px;
+  animation-delay: 1s;
+  max-width: 230px;
+}
+
+.sideTextLeftBottom {
+  bottom: 100px;
+  left: 24px;
+  animation-delay: 1.2s;
+  max-width: 260px;
+}
+
+.sideTextRightTop {
+  top: 150px;
+  right: 24px;
+  text-align: right;
+  animation-delay: 1.4s;
+  max-width: 230px;
+}
+
+.sideTextRightBottom {
+  bottom: 100px;
+  right: 24px;
+  text-align: right;
+  animation-delay: 1.6s;
+  max-width: 360px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glitchFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-5px);
+    filter: blur(2px);
+  }
+  20% {
+    opacity: 0.3;
+    transform: translateX(5px);
+  }
+  40% {
+    opacity: 0.5;
+    transform: translateX(-3px);
+  }
+  60% {
+    opacity: 0.7;
+    transform: translateX(3px);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translateX(-1px);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .mainTitle {
+    font-size: 48px;
+  }
+
+  .sideText {
+    display: none;
+  }
+}
